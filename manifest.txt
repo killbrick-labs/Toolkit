@@ -104,5 +104,4 @@ plugin  replay-theater@claude-toolkit     all  mods  local
 plugin  model-router@claude-toolkit       all  mods  local
 plugin  live-activity@claude-toolkit      all  mods  local
 plugin  next-steps@claude-toolkit         all  mods  local
-plugin  done-alert@claude-toolkit         all  mods  local
 statusline  toolkit-statusline            all  mods  local  path=statusline/statusline.mjs

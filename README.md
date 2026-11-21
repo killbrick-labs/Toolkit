@@ -47,7 +47,6 @@ bash install.sh shorts mactex   # only the named entries, whatever their group
 | `model-router` | Explore/lookup subagents → Haiku, general-purpose → Sonnet, unless Claude named a model. `/router` to see counts or change rules | Saves | this repo |
 | `live-activity` | Spinner shows tool calls and subagents this turn; status entry summarises the last turn | No | this repo |
 | `next-steps` | Three suggested follow-ups as buttons after each answer; press fills the prompt, never sends. `/nextsteps off` | One Haiku call per answer | this repo |
-| `done-alert` | Notification + chime when a turn of 30 s+ ends, or Claude needs permission / asks a question. `/alerts` | No | this repo |
 
 Also in the group: `statusline/statusline.mjs` (model · context % · 5h/7d plan usage · git branch · folder). It is set only if you have no status line already.
 
