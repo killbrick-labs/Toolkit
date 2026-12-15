@@ -10,7 +10,7 @@ session.
 2. **Claude Code.** Install it from https://code.claude.com, then run `claude` once and sign in.
 3. **Get the toolkit.** The repo is public, so you don't need a GitHub login for this:
    ```bash
-   git clone https://github.com/ryan-lieu/claude-toolkit ~/Projects/claude-toolkit
+   git clone https://github.com/killbrick-labs/claude-toolkit ~/Projects/claude-toolkit
    cd ~/Projects/claude-toolkit
    ```
 4. **Preview, then install:**
@@ -85,7 +85,7 @@ own links to skills that were dropped from the manifest.
 ## Cloud sessions
 Put this in the cloud environment's setup script (claude.ai, environment settings):
 ```bash
-git clone -q https://github.com/ryan-lieu/claude-toolkit ~/claude-toolkit && bash ~/claude-toolkit/install.sh
+git clone -q https://github.com/killbrick-labs/claude-toolkit ~/claude-toolkit && bash ~/claude-toolkit/install.sh
 ```
 Cloud sessions are Linux, so `mac` and `mac-arm` entries (parakeet-mlx, MacTeX) are skipped. ffmpeg and node come
 from apt/dnf, and auto-editor from its GitHub release.
