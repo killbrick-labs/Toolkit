@@ -42,7 +42,6 @@ bash install.sh shorts mactex   # only the named entries, whatever their group
 | `token-weather` | Context-window forecast band above the prompt | No | Anthropic sample, patched to stack with other bands |
 | `cache-keeper` | Prompt-cache countdown; asks before a cold-cache send rewrites a big context; `/keepwarm`, `/board`, `/handoff` | Only `/keepwarm` pings | Nate Herk (MIT) |
 | `flightdeck` | `/flightdeck` side pane: context, cost, permission decisions, subagents | No | Stephen Casella (MIT) |
-| `blast-radius` | Holds `rm -r`, force-push, `git reset --hard`, `git clean` and shows what they'd hit; Proceed / Cancel | No | Anthropic sample |
 | `replay-theater` | `/replay` steps through the last turn's file edits | No | Anthropic sample |
 | `model-router` | Explore/lookup subagents → Haiku, general-purpose → Sonnet, unless Claude named a model. `/router` to see counts or change rules | Saves | this repo |
 | `live-activity` | Spinner shows tool calls and subagents this turn; status entry summarises the last turn | No | this repo |

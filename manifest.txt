@@ -99,7 +99,6 @@ cli     earshot                            all      heavy  uv:earshot[mcp]@git+h
 plugin  token-weather@claude-toolkit      all  mods  local
 plugin  cache-keeper@claude-toolkit       all  mods  local
 plugin  flightdeck@claude-toolkit         all  mods  local
-plugin  blast-radius@claude-toolkit       all  mods  local
 plugin  replay-theater@claude-toolkit     all  mods  local
 plugin  model-router@claude-toolkit       all  mods  local
 plugin  live-activity@claude-toolkit      all  mods  local
