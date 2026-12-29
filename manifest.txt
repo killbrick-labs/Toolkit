@@ -11,6 +11,7 @@
 #   group     core  = everyone, always
 #             study = research and statistics skills (install.sh --with study)
 #             heavy = multi-GB installs (install.sh --with heavy)
+#             engineering = optional engineering playbooks (install.sh --with engineering)
 #             mods  = Claude Code mods and the status line (install.sh --with mods)
 #   path=     folder of the skill inside the repo (default: repo root)
 #   ref=      commit, tag or branch to pin (default: the repo's default branch, updated on every run).
@@ -29,6 +30,7 @@ cli     parakeet-mlx                       mac-arm  core   uv:parakeet-mlx
 cli     youtubeuploader                    mac      core   brew:youtubeuploader
 
 # --- plugins ---
+plugin  pstack@cursor-plugins                         all  engineering  cursor/plugins
 plugin  watch@claude-video                            all  core  bradautomates/claude-video
 plugin  last30days@last30days-skill                   all  core  mvanhorn/last30days-skill
 plugin  superpowers@claude-plugins-official           all  core  anthropics/claude-plugins-official
