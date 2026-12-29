@@ -27,11 +27,18 @@ named at the end, fix the cause, and run it again; it's safe to re-run. The inst
 
 Optional groups:
 ```bash
+bash install.sh --with engineering  # pstack playbooks for Claude Code
 bash install.sh --with study    # K-Dense research and statistics skills
 bash install.sh --with heavy    # WhisperX for /watch (~3 GB), MacTeX for manim maths (~5 GB, asks for your password), earshot (then `earshot doctor --fetch`, ~1.1 GB)
 bash install.sh --with mods     # Claude Code mods and a status line (opt-in; see Mods below)
 bash install.sh shorts mactex   # only the named entries, whatever their group
 ```
+
+For pstack alone, preview with `bash install.sh --dry-run pstack@cursor-plugins` and install with
+`bash install.sh pstack@cursor-plugins`. Restart Claude Code, check that the plugin is enabled
+and use `/pstack:setup-pstack` to choose models. Use one relevant playbook for larger changes.
+Keep project checks and avoid duplicate planning if another workflow already covers the task.
+Other clients can read the installed Markdown playbooks as references.
 
 ## Mods (opt-in: `--with mods`)
 
