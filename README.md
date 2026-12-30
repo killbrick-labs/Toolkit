@@ -1,24 +1,44 @@
-# claude-toolkit
+# Toolkit
 
-The Claude Code skills, plugins, MCP servers and command-line tools that Ryan, Connor and Manav share, for every
-project. One list (`manifest.txt`), one installer (`install.sh`), the same setup on every Mac and in every cloud
-session.
+Use Toolkit with any agent that can read Markdown. The manifest lists shared skills, their sources and the tools they need. Client integrations stay separate.
 
-## Install on a new Mac
+## Start with the included skills
+
+Clone once into a permanent folder. Existing team scripts use the folder name below. Keep an existing checkout in place.
+
+```bash
+git clone https://github.com/killbrick-labs/Toolkit ~/Projects/claude-toolkit
+cd ~/Projects/claude-toolkit
+python3 -B share_skills.py --local-only
+```
+
+With Python 3.9 or newer, add `--apply` to create the previewed links. This works without another client or a third-party cache. Use `--dest PATH` for a different skill directory. If directory links are unavailable, open the skill file directly and resolve its scripts from that folder. A client that cannot run scripts needs an equivalent tool or a local session.
+
+## Share installed skills
+
+With Python 3.9 or later, run these commands from the permanent checkout. The first previews changes. The second creates missing directory links in `~/.agents/skills`.
+
+```bash
+python3 -B share_skills.py
+python3 -B share_skills.py --apply
+```
+
+Add `--study` to include research skills. Use `--dest` to choose a different skill directory. Local skills work directly from this checkout. Third-party skills use the existing repository cache at `~/.claude/toolkit` or a directory supplied with `--cache` containing the same `owner__repo` folders. The link command never downloads code, runs setup scripts or replaces an existing entry. A missing source or conflicting link returns 1. Check the source and any prerequisites in the skill before using it.
+
+Links make the written procedure available. Each client still needs its own tool connections, permissions and any required runtimes.
+
+## Claude Code adapter for Mac
 1. **Homebrew.** Open Terminal and check with `brew --version`. If it isn't there, paste the one-line command from
    https://brew.sh and type your Mac password when asked. Installing Homebrew also installs `git`.
 2. **Claude Code.** Install it from https://code.claude.com, then run `claude` once and sign in.
-3. **Get the toolkit.** The repo is public, so you don't need a GitHub login for this:
-   ```bash
-   git clone https://github.com/killbrick-labs/claude-toolkit ~/Projects/claude-toolkit
-   cd ~/Projects/claude-toolkit
-   ```
+3. **Open the checkout.** Use the permanent folder from the first section.
+
 4. **Preview, then install:**
    ```bash
    ./install.sh --dry-run          # see what it would do; changes nothing
    ./install.sh                    # core tools; about 5-15 minutes the first time
    ```
-   If some of these skills are already on your Mac (copied from Ryan's old toolkit zip), they show up as `SKIP`. Run
+   If some of these skills are already on your Mac, they show up as `SKIP`. Run
    `./install.sh --adopt` to let the toolkit manage them; your old copies are moved to `~/.claude/skills-replaced/`.
 5. **Restart Claude Code.** Type `/` and the new skills and commands appear in the list.
 
@@ -29,7 +49,7 @@ Optional groups:
 ```bash
 bash install.sh --with engineering  # pstack playbooks for Claude Code
 bash install.sh --with study    # K-Dense research and statistics skills
-bash install.sh --with heavy    # WhisperX for /watch (~3 GB), MacTeX for manim maths (~5 GB, asks for your password), earshot (then `earshot doctor --fetch`, ~1.1 GB)
+bash install.sh --with heavy    # WhisperX for /watch (~3 GB), MacTeX for Manim math rendering (requires administrator approval), earshot (then `earshot doctor --fetch`, ~1.1 GB)
 bash install.sh --with mods     # Claude Code mods and a status line (opt-in; see Mods below)
 bash install.sh shorts mactex   # only the named entries, whatever their group
 ```
@@ -60,9 +80,18 @@ Turn one off: `/plugin` → Installed → disable it. All of them for one sessio
 
 ## Update
 ```bash
-cd ~/Projects/claude-toolkit && git pull && bash install.sh
+cd ~/Projects/claude-toolkit && git pull --ff-only && python3 -B share_skills.py --local-only
 ```
-Every run is safe to repeat. It moves pinned skills to the pin in `manifest.txt` and unpinned ones to their repo's
+Review new links before using `--apply`. If your skill directory is a symlink, use its real path with `--dest`.
+
+For the Claude Code adapter and its managed dependencies, use the same optional groups you selected on installation. For the core group, run the preview and review it before the final command.
+
+```bash
+cd ~/Projects/claude-toolkit && git pull --ff-only && bash install.sh --dry-run
+bash install.sh
+```
+
+The adapter moves pinned skills to the pin in `manifest.txt` and unpinned ones to their repo's
 latest commit. It also updates plugins, plus any CLI tool it manages through Homebrew, uv, apt or dnf. It removes its
 own links to skills that were dropped from the manifest.
 
@@ -88,32 +117,29 @@ own links to skills that were dropped from the manifest.
 - Output is one line per tool: `OK`, `UPDATE`, `INSTALL`, `ADOPT`, `REMOVE`, `SKIP` or `FAIL`. Command output goes
   to the log file named at the end.
 
-## Cloud sessions
+## Claude Code cloud sessions
 Put this in the cloud environment's setup script (claude.ai, environment settings):
 ```bash
-git clone -q https://github.com/killbrick-labs/claude-toolkit ~/claude-toolkit && bash ~/claude-toolkit/install.sh
+git clone -q https://github.com/killbrick-labs/Toolkit ~/claude-toolkit && bash ~/claude-toolkit/install.sh
 ```
 Cloud sessions are Linux, so `mac` and `mac-arm` entries (parakeet-mlx, MacTeX) are skipped. ffmpeg and node come
 from apt/dnf, and auto-editor from its GitHub release.
 
 ## Add a tool
-You need write access to this repo; Ryan adds collaborators in the repo's GitHub settings. Without it, ask Ryan to
-add the line.
+Use a branch and submit the change for review.
 
 1. Add one line to `manifest.txt` (the format is at the top of the file). Give a skill from someone else's repo its
    real repo URL plus `path=` and, ideally, `ref=<commit>`. For a skill we wrote ourselves, copy its folder into
    `skills/` and use `local path=skills/<name>`.
 2. If it needs a setup step after install, add a case for it to `skill_hook` in `install.sh`.
 3. Run `bash install.sh --dry-run NAME`, then `bash install.sh NAME`.
-4. Commit and push. Everyone else runs `git pull && bash install.sh`.
+4. Test the skill in a clean destination and document any client-specific dependencies.
 
-## Not in here, on purpose
-- **Account-level tools.** claude.ai connectors (Gmail, Drive, Notion and so on) and the plugins synced from
-  claude.ai come with the shared login, so there is nothing to install.
-- **Personal tools**: Anki MCP, Zotero (`zotero-cli`), the Obsidian plugin and Ryan's vault-only skills.
-- **Herk Edit Kit** (`nateherkai/herk-edit-kit`). It's a project folder, not a global skill set. Clone it on its
-  own and open Claude Code inside it. Its skills default to paid ElevenLabs transcription and to a command that
-  reads the Claude login token, so they shouldn't load in every project.
+## What stays separate
+
+Account sign-ins, connector permissions, personal preferences and project workflows belong to their owners. Configure each client separately. The Claude Code marketplace keeps the identifier `claude-toolkit` so existing plugin installations continue to work.
+
+Keep Herk Edit Kit in its own checkout. Its default transcription can incur ElevenLabs charges, and a usage command reads a login token. Check local overrides before using it.
 
 ## Rules
 - Public repo: no API keys, tokens, personal notes or private data in any file or skill.

@@ -5,11 +5,11 @@ description: Find free Creative Commons music, jingles, stings and sound effects
 
 # Music finder
 
-Claude can't hear. So split the work: Claude searches by words and filters by licence and length, people listen to
-a short list and pick. Never call a track "good", "fits" or "sounds like" anything: you only know its title, tags,
-length and licence.
+Stay in the project directory so input and output paths resolve there. Replace `<skill-directory>` with the absolute path of the folder containing this SKILL.md.
 
-Tool: `python3 ~/.claude/skills/music-finder/scripts/music_finder.py` (standard library only; Openverse needs no key,
+Search by keyword, licence and duration. Leave the final choice to the listener. Metadata alone cannot establish how a recording sounds.
+
+Tool: `python3 "<skill-directory>/scripts/music_finder.py"` (standard library only; Openverse needs no key,
 anonymous use is rate-limited, so search a few times, not dozens).
 
 ## Steps
