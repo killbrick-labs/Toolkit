@@ -1,8 +1,19 @@
-# claude-toolkit
+# Shared agent toolkit
 
-The Claude Code skills, plugins, MCP servers and command-line tools that Ryan, Connor and Manav share, for every
-project. One list (`manifest.txt`), one installer (`install.sh`), the same setup on every Mac and in every cloud
-session.
+This repository keeps one manifest for reusable skills, plugins and command-line tools. The existing installer sets up Claude Code. Other agents can read the same skill files directly or link them into their own skill directory.
+
+## Share installed skills
+
+With Python 3.9 or later, run these commands from the permanent checkout. The first previews changes. The second creates missing directory links in `~/.agents/skills`.
+
+```bash
+python3 -B share_skills.py
+python3 -B share_skills.py --apply
+```
+
+Add `--study` to include research skills. Use `--dest` to choose a different skill directory. Local skills work directly from this checkout. Third-party skills use the existing repository cache at `~/.claude/toolkit` or a directory supplied with `--cache` containing the same `owner__repo` folders. The link command never downloads code, runs setup scripts or replaces an existing entry. A missing source or conflicting link returns 1. Check the source and any prerequisites in the skill before using it.
+
+Links make the written procedure available. Each client still needs its own tool connections, permissions and any required runtimes.
 
 ## Install on a new Mac
 1. **Homebrew.** Open Terminal and check with `brew --version`. If it isn't there, paste the one-line command from
