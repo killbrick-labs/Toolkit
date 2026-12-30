@@ -82,7 +82,16 @@ Turn one off: `/plugin` → Installed → disable it. All of them for one sessio
 ```bash
 cd ~/Projects/claude-toolkit && git pull --ff-only && python3 -B share_skills.py --local-only
 ```
-Review new links before using `--apply`. To update the Claude Code adapter, preview with `bash install.sh --dry-run` and then use `bash install.sh`. The adapter moves pinned skills to the pin in `manifest.txt` and unpinned ones to their repo's
+Review new links before using `--apply`. If your skill directory is a symlink, use its real path with `--dest`.
+
+For the Claude Code adapter and its managed dependencies, use the same optional groups you selected on installation. For the core group, run the preview and review it before the final command.
+
+```bash
+cd ~/Projects/claude-toolkit && git pull --ff-only && bash install.sh --dry-run
+bash install.sh
+```
+
+The adapter moves pinned skills to the pin in `manifest.txt` and unpinned ones to their repo's
 latest commit. It also updates plugins, plus any CLI tool it manages through Homebrew, uv, apt or dnf. It removes its
 own links to skills that were dropped from the manifest.
 
@@ -129,6 +138,8 @@ Use a branch and submit the change for review.
 ## What stays separate
 
 Account sign-ins, connector permissions, personal preferences and project workflows belong to their owners. Configure each client separately. The Claude Code marketplace keeps the identifier `claude-toolkit` so existing plugin installations continue to work.
+
+Keep Herk Edit Kit in its own checkout. Its default transcription can incur ElevenLabs charges, and a usage command reads a login token. Check local overrides before using it.
 
 ## Rules
 - Public repo: no API keys, tokens, personal notes or private data in any file or skill.

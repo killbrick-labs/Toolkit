@@ -5,14 +5,14 @@ description: Compare versions of the same voiceover or narration with numbers (e
 
 # Voice score
 
-Run the examples from the directory containing this SKILL.md, or use the absolute path to its script.
+Stay in the project directory so input and output paths resolve there. Replace `<skill-directory>` with the absolute path of the folder containing this SKILL.md.
 
 Use measurements to narrow the list of takes. Listen to the finalists before making a quality judgment.
 
 
 ```
-./scripts/voice_score.py v1.mp3 v2.mp3 v3.mp3
-./scripts/voice_score.py *.mp3 --json
+"<skill-directory>/scripts/voice_score.py" v1.mp3 v2.mp3 v3.mp3
+"<skill-directory>/scripts/voice_score.py" *.mp3 --json
 ```
 Needs `uv` and `ffmpeg`. The first run downloads PyTorch (about 1 GB, cached by uv) and the SQUIM model (about 30 MB).
 `--no-squim` skips the model and gives only the level measurements.

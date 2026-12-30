@@ -5,11 +5,11 @@ description: Find free Creative Commons music, jingles, stings and sound effects
 
 # Music finder
 
-Run the examples from the directory containing this SKILL.md, or use the absolute path to its script.
+Stay in the project directory so input and output paths resolve there. Replace `<skill-directory>` with the absolute path of the folder containing this SKILL.md.
 
 Search by keyword, licence and duration. Leave the final choice to the listener. Metadata alone cannot establish how a recording sounds.
 
-Tool: `python3 ./scripts/music_finder.py` (standard library only; Openverse needs no key,
+Tool: `python3 "<skill-directory>/scripts/music_finder.py"` (standard library only; Openverse needs no key,
 anonymous use is rate-limited, so search a few times, not dozens).
 
 ## Steps

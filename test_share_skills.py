@@ -41,6 +41,12 @@ class ShareTests(unittest.TestCase):
         (d/'SKILL.md').write_text('test')
         self.assertEqual(self.check(True, ('study',)), {'stats':'linked'})
 
+    def test_linked_destination(self):
+        self.dest.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, 'real destination'):
+            self.check(True)
+        self.assertFalse((self.root/'demo').exists())
+
     def test_custom(self):
         self.dest.mkdir()
         (self.dest/'demo').write_text('mine')
