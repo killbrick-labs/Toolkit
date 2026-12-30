@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
-def sources(root, cache, groups):
+def sources(root, cache, groups, local_only=False):
     for line in (root / 'manifest.txt').read_text(encoding='utf-8').splitlines():
         fields = line.split('#', 1)[0].split()
         if not fields or fields[0] != 'skills':
@@ -15,7 +15,7 @@ def sources(root, cache, groups):
         if len(fields) < 5 or any('=' not in opt for opt in fields[5:]):
             raise ValueError('Malformed skill row: ' + line)
         _, name, platform, group, repo, *options = fields
-        if group not in groups:
+        if group not in groups or (local_only and repo != 'local'):
             continue
         if platform in ('mac', 'mac-arm'):
             import platform as system
@@ -39,10 +39,10 @@ def sources(root, cache, groups):
         yield name, path
 
 
-def share(root, cache, dest, groups, apply=False):
+def share(root, cache, dest, groups, apply=False, local_only=False):
     if dest.is_symlink() or (dest.exists() and not dest.is_dir()):
         raise ValueError('Choose a real destination directory')
-    rows = list(sources(root, cache, groups))
+    rows = list(sources(root, cache, groups, local_only))
     if len({name for name, _ in rows}) != len(rows):
         raise ValueError('Duplicate skill name')
     for name, source in rows:
@@ -63,6 +63,7 @@ def share(root, cache, dest, groups, apply=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true', help='create missing links')
+    parser.add_argument('--local-only', action='store_true', help='use only skills included in this checkout')
     parser.add_argument('--study', action='store_true', help='include study skills')
     parser.add_argument('--cache', type=Path, default=Path.home()/'.claude/toolkit')
     parser.add_argument('--dest', type=Path, default=Path.home()/'.agents/skills')
@@ -70,7 +71,7 @@ def main():
     groups = {'core', 'study'} if args.study else {'core'}
     issue = False
     try:
-        for state, name in share(ROOT, args.cache.expanduser(), args.dest.expanduser(), groups, args.apply):
+        for state, name in share(ROOT, args.cache.expanduser(), args.dest.expanduser(), groups, args.apply, args.local_only):
             print(state, name)
             issue |= state in ('missing', 'conflict')
     except (OSError, RuntimeError, ValueError) as exc:

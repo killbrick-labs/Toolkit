@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find Creative Commons music and sounds on Openverse, then fetch a shortlist for people to listen to.
 
-Claude can't hear audio, so this does the part it can: search by words, filter by licence and length, and hand
+Search by words, filter by licence and length, and hand
 people a small numbered folder with each track's licence and attribution beside it. Standard library only.
 
   music_finder.py search "upbeat ukulele jingle" --max-seconds 15
@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 
 API = "https://api.openverse.org/v1/audio/"
-UA = "claude-toolkit-music-finder/1.0"
+UA = "toolkit-music-finder/1.0"
 CACHE = os.path.expanduser("~/.cache/music-finder/last-search.json")
 SAFE_LICENSES = {"cc0", "pdm", "by", "by-sa"}
 LENGTHS = {"shortest": "under 30 s", "short": "30 s-2 min", "medium": "2-10 min", "long": "over 10 min"}

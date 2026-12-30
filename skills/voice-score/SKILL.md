@@ -5,12 +5,14 @@ description: Compare versions of the same voiceover or narration with numbers (e
 
 # Voice score
 
-Claude can't hear, and people get tired comparing six near-identical clips. This measures the versions, ranks them,
-and hands people a shorter list. People still make the call; never say a version "sounds" better.
+Run the examples from the directory containing this SKILL.md, or use the absolute path to its script.
+
+Use measurements to narrow the list of takes. Listen to the finalists before making a quality judgment.
+
 
 ```
-~/.claude/skills/voice-score/scripts/voice_score.py v1.mp3 v2.mp3 v3.mp3
-~/.claude/skills/voice-score/scripts/voice_score.py *.mp3 --json
+./scripts/voice_score.py v1.mp3 v2.mp3 v3.mp3
+./scripts/voice_score.py *.mp3 --json
 ```
 Needs `uv` and `ffmpeg`. The first run downloads PyTorch (about 1 GB, cached by uv) and the SQUIM model (about 30 MB).
 `--no-squim` skips the model and gives only the level measurements.

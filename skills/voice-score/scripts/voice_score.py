@@ -5,8 +5,8 @@
 # ///
 """Score versions of the same narration with numbers, so people only listen to the best two or three.
 
-Claude can't hear. This gives it measurements to compare versions of one recording (denoise settings, voices,
-processing chains) and tells you what each number means. It never replaces listening.
+Use these measurements to compare versions of one recording (denoise settings, voices,
+processing chains). Listen before deciding.
 
   voice_score.py a.mp3 b.mp3 c.wav            # table, best first by estimated quality
   voice_score.py *.mp3 --json                 # machine-readable

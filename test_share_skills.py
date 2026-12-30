@@ -28,6 +28,12 @@ class ShareTests(unittest.TestCase):
         self.assertTrue((self.dest/'demo').samefile(self.source))
         self.assertEqual(self.check(True), {'demo':'ok'})
 
+    def test_local_only_without_cache(self):
+        result=dict((n,state) for state,n in share(self.root,self.root/'absent',self.dest,
+                    {'core','study'},apply=True,local_only=True))
+        self.assertEqual(result,{'demo':'linked'})
+        self.assertTrue((self.dest/'demo').samefile(self.source))
+
     def test_external(self):
         self.assertEqual(self.check(groups=('study',)), {'stats':'missing'})
         d = self.root / 'cache/a__b/skills/stats'
