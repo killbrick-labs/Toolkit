@@ -46,7 +46,6 @@ skills  music-finder                       all      core   local  path=skills/mu
 skills  voice-score                        all      core   local  path=skills/voice-score
 
 # --- video skills ---
-skills  shorts                             all      core   https://github.com/AgriciDaniel/claude-shorts  ref=a369fad
 skills  remotion-best-practices            all      core   https://github.com/remotion-dev/skills  path=skills/remotion-best-practices  ref=6f55706
 skills  manim-skill                        all      core   https://github.com/Yusuke710/manim-skill  path=skills/manim-skill  ref=a0048d9
 

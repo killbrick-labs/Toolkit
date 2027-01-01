@@ -51,7 +51,7 @@ bash install.sh --with engineering  # pstack playbooks for Claude Code
 bash install.sh --with study    # K-Dense research and statistics skills
 bash install.sh --with heavy    # WhisperX for /watch (~3 GB), MacTeX for Manim math rendering (requires administrator approval), earshot (then `earshot doctor --fetch`, ~1.1 GB)
 bash install.sh --with mods     # Claude Code mods and a status line (opt-in; see Mods below)
-bash install.sh shorts mactex   # only the named entries, whatever their group
+bash install.sh manim-skill mactex   # only the named entries, whatever their group
 ```
 
 For pstack alone, preview with `bash install.sh --dry-run pstack@cursor-plugins` and install with
@@ -110,7 +110,6 @@ own links to skills that were dropped from the manifest.
   into that clone (or into `skills/` in this repo). A link that points there is the toolkit's; anything else is
   yours.
 - A few skills need a setup step after linking, in `skill_hook` in `install.sh`:
-  - `shorts`: Python venv and Remotion packages.
   - `manim-skill`: `uv sync`.
   - `remotion-best-practices`: a sharper description so it actually triggers.
   - `find-skills`: telemetry turned off.

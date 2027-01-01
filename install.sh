@@ -96,11 +96,6 @@ skill_hook() {  # name dir target: extra setup after a skill is linked
       sed_i 's/^description: Router for all Remotion skills$/description: Official Remotion skill for making videos with React code - new projects, animation, captions, audio, transitions, maps, Studio preview and rendering. Use for any Remotion or code-built video task./' "$3/SKILL.md" ;;
     find-skills)  # the skills CLI sends usage data unless told not to
       sed_i 's/DISABLE_TELEMETRY=1 npx skills /npx skills /g; s/npx skills /DISABLE_TELEMETRY=1 npx skills /g' "$3/SKILL.md" ;;
-    shorts)  # Python venv (~/.shorts-skill, Python 3.12) + Remotion's node_modules, via the repo's own setup.sh
-      if [ ! -d "$HOME/.video-skill" ] && [ ! -x "$HOME/.shorts-skill/bin/pip" ]; then
-        run "$(uv python find 3.12)" -m venv "$HOME/.shorts-skill" || return 1
-      fi
-      run bash "$2/setup.sh" ;;
     manim-skill)  # Python env for manim and the Kokoro voiceover
       (cd "$2" && run uv sync -q --python 3.12) ;;
   esac
