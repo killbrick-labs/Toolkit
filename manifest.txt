@@ -33,7 +33,6 @@ cli     youtubeuploader                    mac      core   brew:youtubeuploader
 plugin  pstack@cursor-plugins                         all  engineering  cursor/plugins
 plugin  watch@claude-video                            all  core  bradautomates/claude-video
 plugin  last30days@last30days-skill                   all  core  mvanhorn/last30days-skill
-plugin  superpowers@claude-plugins-official           all  core  anthropics/claude-plugins-official
 plugin  claude-md-management@claude-plugins-official  all  core  anthropics/claude-plugins-official
 plugin  youtube-agent@youtube-agent-skill             all  core  Jakeschincariol/youtube-agent-skill
 
@@ -57,7 +56,6 @@ skills  animate                            all      core   https://github.com/em
 skills  animate-expo                       all      core   https://github.com/emilkowalski/skills  path=skills/animate-expo  ref=e8a175d
 skills  animation-vocabulary               all      core   https://github.com/emilkowalski/skills  path=skills/animation-vocabulary  ref=e8a175d
 skills  apple-design                       all      core   https://github.com/emilkowalski/skills  path=skills/apple-design  ref=e8a175d
-skills  ask-sonner                         all      core   https://github.com/emilkowalski/skills  path=skills/ask-sonner  ref=e8a175d
 skills  break-ui                           all      core   https://github.com/emilkowalski/skills  path=skills/break-ui  ref=e8a175d
 skills  emil-design-eng                    all      core   https://github.com/emilkowalski/skills  path=skills/emil-design-eng  ref=e8a175d
 skills  find-animation-opportunities       all      core   https://github.com/emilkowalski/skills  path=skills/find-animation-opportunities  ref=e8a175d
